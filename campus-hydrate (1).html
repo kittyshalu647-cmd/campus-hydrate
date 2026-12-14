@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campus Hydrate – Daily Water Routine for College Students</title>
+<meta name="claude:search" content="A daily water tracker and hydration routine planner for college students. Log sips and bottles, tick off a class-day schedule from wake-up to bedtime, and see a weekly bar chart, pie charts and streak. Looks like a clean, friendly habit-tracker app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f2f8fc;--card:#fff;--ink:#0f2a3a;--mute:#5b7384;--line:#d9e6ee;--accent:#0a8fd6;--accent2:#5fd0f0;--ok:#12a36b;--soft:#e4f3fb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a24;--card:#12283a;--ink:#e6f3fb;--mute:#8fb0c4;--line:#22425a;--accent:#38b6f5;--accent2:#7fdcf5;--ok:#3ccf95;--soft:#16354b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1a24;--card:#12283a;--ink:#e6f3fb;--mute:#8fb0c4;--line:#22425a;--accent:#38b6f5;--accent2:#7fdcf5;--ok:#3ccf95;--soft:#16354b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:1.4rem;margin:0}h1 span{color:var(--accent)}
+.sub{color:var(--mute);font-size:.9rem;margin:2px 0 0}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 14px}
+button:hover{border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+h2{font-size:1.05rem;margin:0 0 4px}
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center}
+.ring{position:relative;width:200px;height:200px}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.big{font-size:2.2rem;font-weight:700}
+.mute{color:var(--mute);font-size:.88rem}
+.side{flex:1;min-width:210px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.quick button{background:var(--soft);border-color:transparent;font-weight:600}
+.quick button.p{background:var(--accent);color:#fff}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=number]{width:96px;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.msg{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:.92rem}
+.slot{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.slot:last-child{border-bottom:0}
+.chk{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:#fff;font-size:.85rem}
+.slot.done .chk{background:var(--ok);border-color:var(--ok)}
+.slot.done .t{text-decoration:line-through;color:var(--mute)}
+.slot .t{flex:1}.slot b{display:block}.slot small{color:var(--mute)}
+.ml{font-weight:600;color:var(--accent)}
+.week{display:flex;gap:8px;align-items:flex-end;height:130px;margin-top:12px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.75rem;color:var(--mute)}
+.bar{width:100%;max-width:38px;border-radius:8px 8px 4px 4px;background:var(--accent2);min-height:3px}
+.bar.hit{background:var(--ok)}
+.stats{display:flex;gap:10px;margin-top:12px}
+.stat{flex:1;background:var(--soft);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.3rem}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
+.tip{background:var(--soft);border-radius:12px;padding:12px;font-size:.92rem}
+.log{font-size:.85rem;color:var(--mute);margin-top:8px}
+.pies{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:12px}
+.pie{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pie h3{font-size:.95rem;margin:0;align-self:flex-start}
+.pie svg{width:170px;height:170px}
+.lg{font-size:.85rem;display:flex;align-items:center;gap:8px;margin:3px 0}
+.lg i{width:12px;height:12px;border-radius:4px;flex:none}
+.lg b{margin-left:auto;padding-left:12px}
+.pl{width:100%}
+footer{text-align:center;color:var(--mute);font-size:.8rem;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><h1>💧 Campus <span>Hydrate</span></h1><p class="sub" id="date"></p></div>
+ <button id="theme" aria-label="Toggle theme">🌓</button>
+</header>
+
+<section class="card">
+ <div class="hero">
+  <div class="ring">
+   <svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="none" stroke="var(--soft)" stroke-width="16"/><circle id="arc" cx="100" cy="100" r="86" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" stroke-dasharray="540.4" stroke-dashoffset="540.4" style="transition:stroke-dashoffset .5s"/></svg>
+   <div class="c"><div class="big" id="cur">0</div><div class="mute" id="of">of 2500 ml</div></div>
+  </div>
+  <div class="side">
+   <h2>Add a drink</h2>
+   <div class="quick" id="quick"></div>
+   <div class="row"><input type="number" id="custom" min="10" max="2000" step="10" placeholder="ml"><button id="addc">Add</button><button id="undo">Undo last</button></div>
+   <div class="msg" id="msg"></div>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>Your class-day routine</h2>
+ <p class="mute" style="margin:0 0 6px">Tap a step when you finish it. It counts toward today’s total.</p>
+ <div id="slots"></div>
+</section>
+
+<section class="card">
+ <h2>This week</h2>
+ <div class="week" id="week"></div>
+ <div class="stats">
+  <div class="stat"><b id="streak">0</b><span class="mute">day streak</span></div>
+  <div class="stat"><b id="avg">0</b><span class="mute">avg ml / day</span></div>
+  <div class="stat"><b id="hits">0/7</b><span class="mute">goals hit</span></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>Pie charts</h2>
+ <div class="pies">
+  <div class="pie"><h3>Where today’s water came from</h3><svg id="pie1" viewBox="-1 -1 2 2"></svg><div class="pl" id="lg1"></div></div>
+  <div class="pie"><h3>Your last 7 days</h3><svg id="pie2" viewBox="-1 -1 2 2"></svg><div class="pl" id="lg2"></div></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>Daily goal</h2>
+ <div class="row"><input type="number" id="goal" min="500" max="6000" step="100"><span class="mute">ml per day. A common range is 2,000–3,000 ml; needs rise with heat, exercise and body size.</span></div>
+</section>
+
+<section class="card">
+ <h2>Easy hydration habits for student life</h2>
+ <div class="tips">
+  <div class="tip">🎒 <b>Bottle in your bag.</b> A refillable bottle you can see gets used far more.</div>
+  <div class="tip">⏰ <b>Anchor to routine.</b> Drink after every lecture, before every meal, and with every study break.</div>
+  <div class="tip">☕ <b>Offset caffeine.</b> Have a glass of water with each coffee or energy drink.</div>
+  <div class="tip">🌙 <b>Front-load the day.</b> Drink more early so late-night bathroom trips don’t wreck your sleep.</div>
+  <div class="tip">🍉 <b>Eat your water.</b> Fruit, soups and veggies add to your intake.</div>
+  <div class="tip">🟡 <b>Check your urine.</b> Pale yellow is a good sign; dark means drink up.</div>
+ </div>
+ <p class="mute" style="margin-bottom:0">General wellness guidance only. If you have a medical condition, follow your doctor’s advice.</p>
+</section>
+<footer>Your data stays on this device only.</footer>
+</div>
+
+<script>
+const SLOTS=[
+ {id:'wake',t:'Wake up',s:'Rehydrate after sleep',ml:300},
+ {id:'pre',t:'Before first class',s:'Top up the bottle',ml:250},
+ {id:'mid',t:'Mid-morning break',s:'Between lectures',ml:250},
+ {id:'lunch',t:'With lunch',s:'Skip the sugary drink',ml:400},
+ {id:'study',t:'Afternoon study session',s:'One glass every hour',ml:300},
+ {id:'move',t:'Workout, sport or long walk',s:'Before and after',ml:500},
+ {id:'dinner',t:'With dinner',s:'',ml:300},
+ {id:'bed',t:'Before bed',s:'Just a few sips',ml:150}
+];
+const QUICK=[150,250,330,500,750];
+let S={goal:2500,days:{}};
+const KEY='campus-hydrate-v1';
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dk(new Date());
+const ents=(k=today())=>S.days[k]||(S.days[k]=[]);
+const total=k=>(S.days[k]||[]).reduce((a,e)=>a+e.ml,0);
+
+function add(ml,slot){if(!(ml>0))return;ents().push({ml,slot:slot||null,t:Date.now()});save();render()}
+function msgFor(p){
+ if(p>=1)return '🎉 Goal reached. Great job, keep sipping if you’re active.';
+ if(p>=.75)return '💪 Almost there. One or two more glasses.';
+ if(p>=.5)return '👍 Halfway done. Keep the bottle nearby.';
+ if(p>=.25)return '🌱 Good start. Next up: your next break.';
+ return '💧 Start with a glass now. Your brain will thank you in class.';
+}
+function render(){
+ const k=today(),tot=total(k),goal=S.goal,p=tot/goal;
+ $('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+ $('cur').textContent=tot;$('of').textContent='of '+goal+' ml';
+ $('arc').style.strokeDashoffset=540.4*(1-Math.min(p,1));
+ $('arc').style.stroke=p>=1?'var(--ok)':'var(--accent)';
+ $('msg').textContent=msgFor(p);
+ $('goal').value=goal;
+ const done=new Set(ents(k).map(e=>e.slot).filter(Boolean));
+ $('slots').innerHTML=SLOTS.map(s=>`<div class="slot ${done.has(s.id)?'done':''}" data-id="${s.id}"><div class="chk">${done.has(s.id)?'✓':''}</div><div class="t"><b>${s.t}</b>${s.s?`<small>${s.s}</small>`:''}</div><span class="ml">${s.ml} ml</span></div>`).join('');
+ // week
+ const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
+ const vals=days.map(d=>total(dk(d))),mx=Math.max(goal,...vals);
+ $('week').innerHTML=days.map((d,i)=>`<div class="col"><span>${vals[i]?Math.round(vals[i]/100)/10+'L':''}</span><div class="bar ${vals[i]>=goal?'hit':''}" style="height:${Math.max(vals[i]/mx*100*.78,2)}%"></div><span>${d.toLocaleDateString(undefined,{weekday:'short'}).slice(0,3)}</span></div>`).join('');
+ $('avg').textContent=Math.round(vals.reduce((a,b)=>a+b,0)/7);
+ $('hits').textContent=vals.filter(v=>v>=goal).length+'/7';
+ let st=0;for(let i=0;i<60;i++){const d=new Date();d.setDate(d.getDate()-i);const v=total(dk(d));if(v>=goal)st++;else if(i===0)continue;else break}
+ $('streak').textContent=st;
+ pies(vals,goal);
+}
+const PAL=['#0a8fd6','#5fd0f0','#12a36b','#f5a524','#8b6cf0','#ef6a8a','#2bb5a0','#e2793c','#94a3b8'];
+const SAMPLE1=[{l:'Wake up',v:300,c:PAL[0]},{l:'Before first class',v:250,c:PAL[1]},{l:'With lunch',v:400,c:PAL[3]},{l:'Afternoon study session',v:300,c:PAL[4]},{l:'Workout, sport or long walk',v:500,c:PAL[5]},{l:'Other drinks',v:200,c:PAL[8]}];
+const SAMPLE2=[{l:'Goal reached',v:4,c:'#12a36b'},{l:'Partly there',v:2,c:'#5fd0f0'},{l:'Nothing logged',v:1,c:'#94a3b8'}];
+function pie(sv,lg,items,unit,demo){
+ const its=items.filter(i=>i.v>0),T=its.reduce((a,i)=>a+i.v,0),svg=$(sv),leg=$(lg);
+ if(!T){svg.innerHTML='<circle r="1" fill="var(--soft)"/><circle r=".55" fill="var(--card)"/>';leg.innerHTML='<div class="mute" style="text-align:center">Nothing logged yet. Add a drink to see it here.</div>';return}
+ let a=-Math.PI/2,h='';
+ its.forEach(i=>{
+  const f=i.v/T,b=a+f*2*Math.PI;
+  if(f>=.9999)h+=`<circle r="1" fill="${i.c}"><title>${i.l}</title></circle>`;
+  else h+=`<path d="M0 0L${Math.cos(a)} ${Math.sin(a)}A1 1 0 ${f>.5?1:0} 1 ${Math.cos(b)} ${Math.sin(b)}Z" fill="${i.c}" stroke="var(--card)" stroke-width=".03"><title>${i.l}: ${i.v}${unit}</title></path>`;
+  const m=(a+b)/2;
+  if(f>=.07&&f<.9999)h+=`<text x="${Math.cos(m)*.75}" y="${Math.sin(m)*.75+.04}" text-anchor="middle" font-size=".12" font-weight="700" fill="#fff">${Math.round(f*100)}%</text>`;
+  a=b;
+ });
+ svg.innerHTML=h+'<circle r=".5" fill="var(--card)"/>'+`<text y="-.02" text-anchor="middle" font-size=".22" font-weight="700" fill="var(--ink)">${T}</text><text y=".17" text-anchor="middle" font-size=".1" fill="var(--mute)">${demo?'sample':(unit.trim()==='d'?'days':'ml total')}</text>`;
+ leg.innerHTML=(demo?'<div class="mute" style="margin-bottom:6px;text-align:center">Sample preview. Log water to see your own.</div>':'')+its.map(i=>`<div class="lg"><i style="background:${i.c}"></i>${i.l}<b>${i.v}${unit} · ${Math.round(i.v/T*100)}%</b></div>`).join('');
+}
+function pies(vals,goal){
+ const L=ents(),src=SLOTS.map((s,n)=>({l:s.t,v:L.filter(e=>e.slot===s.id).reduce((a,e)=>a+e.ml,0),c:PAL[n%8]}));
+ src.push({l:'Other drinks',v:L.filter(e=>!e.slot).reduce((a,e)=>a+e.ml,0),c:PAL[8]});
+ const t1=src.reduce((a,i)=>a+i.v,0);
+ pie('pie1','lg1',t1?src:SAMPLE1,' ml',!t1);
+ const wk=[
+  {l:'Goal reached',v:vals.filter(v=>v>=goal).length,c:'#12a36b'},
+  {l:'Partly there',v:vals.filter(v=>v>0&&v<goal).length,c:'#5fd0f0'},
+  {l:'Nothing logged',v:vals.filter(v=>!v).length,c:'#94a3b8'}
+ ];const w=wk[0].v+wk[1].v;
+ pie('pie2','lg2',w?wk:SAMPLE2,' d',!w);
+}
+$('quick').innerHTML=QUICK.map((q,i)=>`<button class="${i==1?'p':''}" data-ml="${q}">+${q} ml</button>`).join('');
+$('quick').onclick=e=>{const b=e.target.closest('button');if(b)add(+b.dataset.ml)};
+$('addc').onclick=()=>{const v=+$('custom').value;if(v>0){add(v);$('custom').value=''}};
+$('undo').onclick=()=>{ents().pop();save();render()};
+$('slots').onclick=e=>{
+ const el=e.target.closest('.slot');if(!el)return;
+ const s=SLOTS.find(x=>x.id===el.dataset.id),list=ents(),i=list.findIndex(x=>x.slot===s.id);
+ if(i>-1){list.splice(i,1);save();render()}else add(s.ml,s.id);
+};
+$('goal').onchange=e=>{const v=Math.min(6000,Math.max(500,+e.target.value||2500));S.goal=v;save();render()};
+$('theme').onclick=()=>{
+ const r=document.documentElement,dark=getComputedStyle(r).colorScheme==='dark';
+ r.dataset.theme=dark?'light':'dark';
+};
+render();
+</script>
+</body>
+</html>
